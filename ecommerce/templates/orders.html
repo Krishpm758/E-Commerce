@@ -1,0 +1,54 @@
+{% extends 'base.html' %}
+{% load tz %}
+{%load crispy_forms_tags %}
+{% block content %}
+
+<!-- Start All Title Box -->
+    <div class="all-title-box">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-12">
+                    <h2>Orders</h2>
+                    <ul class="breadcrumb">
+                        <li class="breadcrumb-item"><a href="#">Shop</a></li>
+                        <li class="breadcrumb-item active">Cart</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+    </div>
+    <!-- End All Title Box -->
+<div class="container w-50 mt-5 p-5  mb-3">
+    <div class="container border border-2 shadow">
+    {% for i in orders %}
+        <h4 class="mt-2 fs-3"><b>Order_no: {{i.order_id}}</b></h4>
+        <p>Ordered on:<span class="text-danger"> {{i.order_date|localtime|date:"Y-m-d"}}</span></p>
+        <p>Order Total: {{i.amount}}</p>
+        <p>Delivery status:<span class="text-danger"> {{i.delivery_status}}</span></p>
+        <hr>
+
+    {% for j in i.products.all %}
+        <div class="card mb-3" style="max-width:100%;">
+            <div class="row g-0">
+                <div class="col-md-4">
+                    <img src="{{j.product.image.url}}" class="rounded-start" height="200px" width="100%" alt="">
+                </div>
+                <div class="col-md-8">
+                    <div class="card-body">
+                        <h5 class="card-title">Name: {{j.product.name}}</h5>
+                        <p class="card-text">Price: {{j.product.price}}</p>
+                        <p class="card-text">Qty: {{j.quantity}}</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    
+
+    {% endfor %}
+
+    <hr>
+    {% endfor %}
+        </div>
+</div>
+{% endblock %}
